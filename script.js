@@ -36,7 +36,7 @@ const sections = [
     },
     {
         id: 'cut',
-        name: 'Fat loss notes',
+        name: 'Fat loss',
         icon: '◉',
         desc: 'Sustainable body-composition principles, training and balanced food choices.',
         source: 'How to cut.pdf'
@@ -442,12 +442,22 @@ const header = (title, desc, src) => `
 // Generate information panels
 
 // map() converts each [heading, body] pair to HTML; join('') merges those strings without commas.
+// Generate information cards with optional clickable links
 const panels = arr => `
     <div class="two">
-        ${arr.map(([h, b]) => `
+        ${arr.map(([h, b, link]) => `
             <article class="panel">
                 <h3>${esc(h)}</h3>
                 <p>${esc(b)}</p>
+
+                ${link ? `
+                    <a class="resource-link"
+                       href="${esc(link)}"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Open Calculator ↗
+                    </a>
+                ` : ''}
             </article>
         `).join('')}
     </div>
@@ -467,7 +477,220 @@ const chip = (label, action, val, active) => `
 
 
 // Render website content
+// Generate the calorie and macronutrient calculator
+function nutritionCalculator() {
+    return `
+        <div class="panel nutrition-calculator">
 
+            <h2>Calorie & Macronutrient Calculator</h2>
+
+            <p>
+                Estimate your daily energy expenditure
+                and explore an example macro distribution.
+            </p>
+
+            <form id="nutrition-form"
+                  oninput="updateNutritionInputs(this)"
+                  onsubmit="calculateNutrition(event)">
+
+                <label>Sex</label>
+
+                <select name="sex">
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                </select>
+
+                <label>
+                    Age
+                    <output id="age-value">30 years</output>
+                </label>
+
+                <input type="range" name="age"
+                       min="19" max="78" value="30">
+
+                <label>
+                    Height
+                    <output id="height-value">5 ft 8 in</output>
+                </label>
+
+                <input type="range" name="height"
+                       min="56" max="84" value="68">
+
+                <label>
+                    Weight
+                    <output id="weight-value">175 lbs</output>
+                </label>
+
+                <input type="range" name="weight"
+                       min="100" max="350" value="175">
+
+                <label>Activity Level</label>
+
+                <select name="activity">
+                    <option value="1.2">
+                        Sedentary
+                    </option>
+
+                    <option value="1.375">
+                        Lightly Active
+                    </option>
+
+                    <option value="1.55" selected>
+                        Moderately Active
+                    </option>
+
+                    <option value="1.725">
+                        Very Active
+                    </option>
+
+                    <option value="1.9">
+                        Extremely Active
+                    </option>
+                </select>
+
+                <button type="submit" class="calculate-btn">
+                    Calculate Calories & Macros
+                </button>
+
+                <div id="nutrition-results"
+                     class="nutrition-results"
+                     aria-live="polite" hidden>
+
+                    <div class="calorie-result">
+                        <span>Estimated Maintenance Calories</span>
+
+                        <h2 id="calorie-result">0</h2>
+
+                        <span>kcal / day</span>
+                    </div>
+
+                    <div class="macro-bar">
+                        <div class="protein-bar"></div>
+                        <div class="carbs-bar"></div>
+                        <div class="fats-bar"></div>
+                    </div>
+
+                    <div class="macro-grid">
+
+                        <div class="macro-card protein">
+                            <h3>Protein</h3>
+                            <strong id="protein-result">0g</strong>
+                            <span>25%</span>
+                        </div>
+
+                        <div class="macro-card carbs">
+                            <h3>Carbohydrates</h3>
+                            <strong id="carbs-result">0g</strong>
+                            <span>50%</span>
+                        </div>
+
+                        <div class="macro-card fats">
+                            <h3>Fats</h3>
+                            <strong id="fats-result">0g</strong>
+                            <span>25%</span>
+                        </div>
+
+                    </div>
+
+                    <p>
+                        Illustrative macro distribution based on
+                        estimated maintenance energy needs.
+                    </p>
+
+                </div>
+
+            </form>
+
+            <p class="muted">
+                For adults. Results are approximate estimates,
+                not personalized dietary prescriptions.
+            </p>
+
+        </div>
+    `;
+}
+
+
+// Update the displayed numbers when sliders move
+function updateNutritionInputs(form) {
+
+    const age = Number(form.elements.age.value);
+    const height = Number(form.elements.height.value);
+    const weight = Number(form.elements.weight.value);
+
+    // Convert total inches into feet and inches
+    const feet = Math.floor(height / 12);
+    const inches = height % 12;
+
+    document.getElementById('age-value').textContent =
+        age + ' years';
+
+    document.getElementById('height-value').textContent =
+        feet + ' ft ' + inches + ' in';
+
+    document.getElementById('weight-value').textContent =
+        weight + ' lbs';
+
+    // Hide the previous calculation when inputs change
+    document.getElementById('nutrition-results').hidden = true;
+}
+
+
+// Calculate estimated maintenance calories and example macros
+function calculateNutrition(event) {
+
+    // Prevent the form from refreshing the website
+    event.preventDefault();
+
+    const form = event.target;
+
+    // Retrieve the user's input values
+    const age = Number(form.elements.age.value);
+    const sex = form.elements.sex.value;
+    const activity = Number(form.elements.activity.value);
+
+    // Convert pounds to kilograms
+    const weight =
+        Number(form.elements.weight.value) * 0.45359237;
+
+    // Convert inches to centimeters
+    const height =
+        Number(form.elements.height.value) * 2.54;
+
+    // Estimate resting energy expenditure
+    // using the Mifflin-St Jeor equation
+    const bmr =
+        (10 * weight) +
+        (6.25 * height) -
+        (5 * age) +
+        (sex === 'male' ? 5 : -161);
+
+    // Estimate total daily energy expenditure
+    // Round to the nearest 100 calories
+    const calories =
+        Math.round((bmr * activity) / 100) * 100;
+
+    // Example macronutrient distribution
+    const protein = Math.round((calories * 0.25) / 4);
+    const carbs = Math.round((calories * 0.50) / 4);
+    const fats = Math.round((calories * 0.25) / 9);
+
+    // Display the calculated results
+    document.getElementById('calorie-result').textContent =
+        calories.toLocaleString();
+
+    document.getElementById('protein-result').textContent =
+        protein + 'g';
+
+    document.getElementById('carbs-result').textContent =
+        carbs + 'g';
+
+    document.getElementById('fats-result').textContent =
+        fats + 'g';
+
+    // Reveal the results section
+    document.getElementById('nutrition-results').hidden = false;
+}
 // render() rebuilds the navigation and the current content from state. It does not fetch a different HTML file.
 function render() {
 
@@ -788,7 +1011,7 @@ ${r.items.map(([name, sets, variations = []]) => `
             b ? 'Principles for supporting strength, training and recovery.'
               : 'Body composition notes organized around sustainable health and training.',
             b ? 'How to bulk .pdf' : 'How to cut.pdf'
-        ) + panels(cards[page]);
+        )+ nutritionCalculator() + panels(cards[page]);
     }
 
 
@@ -1085,5 +1308,54 @@ if (sections.some(s => s.id === location.hash.slice(1))) {
 
 // Finally build the initial visible page after all variables and helper functions have been defined.
 render();
+// End of original JavaScript.
+// =========================================
+// LIGHT / DARK MODE FUNCTIONALITY
+// =========================================
 
-<!-- End of JavaScript. -->
+// Retrieve the theme toggle button from HTML
+const themeToggle = document.getElementById('theme-toggle');
+
+// Default to dark mode
+let currentTheme = 'dark';
+
+// Retrieve the previously saved theme
+try {
+    currentTheme = localStorage.getItem('fitness-theme') === 'light'
+        ? 'light'
+        : 'dark';
+} catch (error) {
+    // Use the default if localStorage is unavailable
+}
+
+// Apply the selected theme
+function applyTheme() {
+
+    // Update the body's theme attribute
+    document.body.dataset.theme = currentTheme;
+
+    // Update the button's icon and text
+    themeToggle.textContent = currentTheme === 'dark'
+        ? '☀ Light Mode'
+        : '☾ Dark Mode';
+
+    // Save the selected theme
+    try {
+        localStorage.setItem('fitness-theme', currentTheme);
+    } catch (error) {
+        // The toggle still works without localStorage
+    }
+}
+
+// Switch themes whenever the button is clicked
+themeToggle.addEventListener('click', () => {
+
+    currentTheme = currentTheme === 'dark'
+        ? 'light'
+        : 'dark';
+
+    applyTheme();
+});
+
+// Apply the saved theme when the website first loads
+applyTheme();
