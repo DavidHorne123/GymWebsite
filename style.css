@@ -1307,10 +1307,12 @@ tbody tr:nth-child(even) {
     );
 }
 
-/* DROPDOWNS: summary is the clickable label in the native HTML details element. */
+/* Main exercise names */
 .exercise-dropdown summary {
     cursor: pointer;
-    font-weight: 600;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
     padding: 8px 0;
     transition: color 0.2s ease;
 }
