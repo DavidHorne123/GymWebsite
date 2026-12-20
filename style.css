@@ -1310,7 +1310,7 @@ tbody tr:nth-child(even) {
 /* Main exercise names */
 .exercise-dropdown summary {
     cursor: pointer;
-    font-size: 20px;
+    font-size: 40px;
     font-weight: 800;
     letter-spacing: -0.3px;
     padding: 8px 0;
