@@ -1358,3 +1358,104 @@ tbody tr:nth-child(even) {
 .exercise-dropdown[open] summary {
     color: #287a50;
 }
+
+/* =========================================
+   DARK ATHLETIC BACKGROUND THEME
+   ========================================= */
+
+/* Forest-green background with subtle lighting
+   and a grid texture */
+body {
+    background-color: #11231c;
+
+    background-image:
+        radial-gradient(
+            ellipse at top right,
+            rgba(87, 165, 100, 0.20),
+            transparent 55%
+        ),
+        linear-gradient(
+            rgba(255, 255, 255, 0.025) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.025) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            135deg,
+            #101b16,
+            #1e382a,
+            #11231c
+        );
+
+    background-size:
+        auto,
+        40px 40px,
+        40px 40px,
+        auto;
+
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+
+/* Darken the navigation sidebar */
+aside {
+    background: linear-gradient(
+        180deg,
+        #101b16,
+        #080f0c
+    );
+
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Make section headings readable */
+.section-head h2 {
+    color: #f1f8f2;
+}
+
+/* Lighten section descriptions */
+.section-head .sub {
+    color: #b3c9bc;
+}
+
+/* Lighten the breadcrumb */
+.top p {
+    color: #c6d9cc;
+}
+
+/* Give content cards a softer background */
+.tile,
+.panel {
+    background-color: #f0f5ee;
+    border-color: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+/* Add a green glow when hovering over cards */
+.tile:hover {
+    box-shadow: 0 8px 30px rgba(145, 220, 100, 0.20);
+}
+
+/* Enhance the homepage banner */
+.hero {
+    border: 1px solid rgba(197, 250, 117, 0.20);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+}
+
+/* Style the search bar */
+.search {
+    background-color: #1c3025;
+    border: 1px solid #385541;
+    color: #c5fa75;
+}
+
+.search input {
+    color: #f1f8f2;
+}
+
+.search input::placeholder {
+    color: #9ab5a3;
+}
