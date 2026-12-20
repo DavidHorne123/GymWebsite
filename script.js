@@ -381,6 +381,10 @@ const cards = {
 
     // Cards for the fat-loss section.
     cut: [
+        ['When to start cutting',
+            'When reducing body fat aligns with your health and fitness goals, while maintaining adequate nutrition, strength and recovery.'],
+        ['When to stop cutting',
+            'When you reach a sustainable goal or notice declining strength, persistent fatigue, or poor recovery. Prioritize maintaining muscle mass and overall health.'],
         ['Body composition', 'Prioritize health, strength, adequate nutrition and sustainable habits rather than appearance-based thresholds.'],
         ['Maintain the training foundation', 'Preserve your resistance-training routine when possible and adapt load or volume to recovery. Progressive overload remains a reference principle, not an obligation to increase load every session.'],
         ['Cardio', 'Incline treadmill walking is one cardio option. Choose timing around your energy, enjoyment and schedule rather than treating fasted or early-morning exercise as required.'],
