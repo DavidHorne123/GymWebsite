@@ -425,7 +425,6 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({
 const header = (title, desc, src) => `
     <div class="pagehead" data-topic="${esc(page)}">
         <div class="headcopy">
-            <div class="eyebrow">${esc(src || 'Notebook')}</div>
             <h1>${esc(title)}</h1>
             <p class="sub">${esc(desc)}</p>
         </div>
