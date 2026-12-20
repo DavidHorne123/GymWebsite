@@ -780,7 +780,7 @@ ${r.items.map(([name, sets, variations = []]) => `
         const b = page === 'bulk';
 
         content.innerHTML = header(
-            b ? 'Muscle gain notes' : 'Fat loss notes',
+            b ? 'Muscle gain ' : 'Fat loss ',
             b ? 'Principles for supporting strength, training and recovery.'
               : 'Body composition notes organized around sustainable health and training.',
             b ? 'How to bulk .pdf' : 'How to cut.pdf'
