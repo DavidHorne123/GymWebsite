@@ -8,16 +8,6 @@
     --line:#e2e6df;
     --dark:#17201a;
     --lime:#c8f76b;
-    --green:#285c38;/* STYLE.CSS — presentation, theme, responsive layout and dropdown styles. */
-/* Global CSS variables: reusable colors and rounded-corner size; later values override earlier ones. */
-:root {
-    --bg:#f4f5f2;
-    --paper:#fff;
-    --ink:#202520;
-    --muted:#66706a;
-    --line:#e2e6df;
-    --dark:#17201a;
-    --lime:#c8f76b;
     --green:#285c38;
     --radius:18px;
 }
@@ -1471,1455 +1461,362 @@ aside {
 .search input::placeholder {
     color: #9ab5a3;
 }
-    --radius:18px;
-}
-/* Include padding and borders in element dimensions. */
-* {
-    box-sizing:border-box;
-}
-/* Set the overall page spacing, font, background, text color and line height. */
-body {
-    margin:0;
-    font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-    background:var(--bg);
-    color:var(--ink);
-    line-height:1.55;
-}
-/* Let form controls inherit the website font. */
-button,input {
-    font:inherit;
-}
-/* Show a hand cursor over clickable buttons. */
-button {
-    cursor:pointer;
-}
-/* Style hyperlinks using the theme color. */
-a {
-    color:var(--green);
-    text-underline-offset:3px;
-}
-/* Highlight keyboard-focused controls for accessibility. */
-button:focus-visible,input:focus-visible,a:focus-visible {
-    outline:3px solid #78a943;
-    outline-offset:3px;
-}
-/* Style the sidebar, its placement, scrolling, and background. */
-aside {
-    position:fixed;
-    inset:0 auto 0 0;
-    width:260px;
-    background:var(--dark);
-    color:#e0e8df;
-    padding:28px 20px;
-    display:flex;
-    flex-direction:column;
-    z-index:5;
-    overflow:auto;
-}
-/* Arrange the site logo and title together. */
-.brand {
-    display:flex;
-    gap:12px;
-    align-items:center;
-    margin:0 4px 38px;
-    font-weight:750;
-    letter-spacing:-.5px;
-    font-size:19px;
-}
-/* Style the square DH logo. */
-.logo {
-    background:var(--lime);
-    color:#17201a;
-    border-radius:12px;
-    width:42px;
-    height:42px;
-    display:grid;
-    place-items:center;
-    font-weight:900;
-    letter-spacing:-2px;
-    font-size:23px;
-}
-/* Format the smaller author name. */
-.brand small {
-    display:block;
-    color:#a4b5a6;
-    font-weight:500;
-    font-size:12px;
-    letter-spacing:.15px;
-}
-/* Format the small navigation heading. */
-.navlabel {
-    color:#9aab9b;
-    font-size:12px;
-    text-transform:uppercase;
-    letter-spacing:1.5px;
-    margin:0 13px 10px;
-    font-weight:700;
-}
-/* Arrange the navigation buttons. */
-.nav {
-    display:grid;
-    gap:5px;
-}
-/* Style each sidebar navigation button. */
-.nav button {
-    border:0;
-    background:transparent;
-    color:#c3d0c5;
-    padding:12px 14px;
-    text-align:left;
-    border-radius:10px;
-    display:flex;
-    align-items:center;
-    gap:13px;
-    font-weight:600;
-    font-size:15px;
-}
-/* Change the appearance while the pointer hovers over this control. */
-.nav button:hover {
-    background:#28352b;
-    color:white;
-}
-/* Highlight the currently selected navigation item or filter. */
-.nav button.active {
-    background:var(--lime);
-    color:var(--dark);
-}
-/* Give navigation icons consistent sizing. */
-.navicon {
-    width:25px;
-    text-align:center;
-    font-size:19px;
-}
-/* Position the sidebar footer near the bottom. */
-.bottom {
-    margin-top:auto;
-    padding:20px 10px 0;
-    border-top:1px solid #344338;
-    color:#a9b9a8;
-    font-size:13px;
-}
-/* Emphasize the footer label. */
-.bottom strong {
-    color:#e4eee4;
-    display:block;
-    font-size:15px;
-}
-/* Control the main content width, sidebar offset and padding. */
-.main {
-    margin-left:260px;
-    max-width:1600px;
-    padding:30px 40px 50px;
-}
-/* Lay out the breadcrumb and search field. */
-.top {
-    display:flex;
-    gap:15px;
-    align-items:center;
-    justify-content:space-between;
-    margin-bottom:30px;
-}
-/* Style breadcrumb text. */
-.top p {
-    margin:0;
-    font-size:14px;
-    color:var(--muted);
-    font-weight:600;
-}
-/* Style the search field container. */
-.search {
-    display:flex;
-    align-items:center;
-    gap:10px;
-    background:white;
-    border:1px solid var(--line);
-    border-radius:11px;
-    padding:9px 14px;
-    width:min(360px,100%);
-    color:#68726a;
-}
-/* Make the search input blend into its container. */
-.search input {
-    min-width:0;
-    width:100%;
-    outline:none;
-    border:0;
-    background:none;
-    color:var(--ink);
-    font-size:15px;
-}
-/* Style the clear-search button. */
-.search .clear {
-    border:0;
-    background:transparent;
-    color:var(--muted);
-    font-size:20px;
-    padding:0;
-}
-/* Style the large homepage introduction banner. */
-.hero {
-    position:relative;
-    overflow:hidden;
-    background:linear-gradient(110deg,#18291d,#2f4935);
-    color:#fff;
-    border-radius:22px;
-    padding:36px 34px;
-    margin-bottom:27px;
-    min-height:225px;
-    display:flex;
-    align-items:center;
-    isolation:isolate;
-}
-/* Create or hide a decorative layer behind the hero. */
-.hero:after {
-    content:'';
-    position:absolute;
-    z-index:-1;
-    width:300px;
-    height:300px;
-    right:-30px;
-    top:-40px;
-    border-radius:50%;
-    border:36px solid #a6e56d20;
-    box-shadow:0 0 0 34px #a6e56d14,0 0 0 72px #a6e56d0c;
-    transform:rotate(-18deg);
-}
-/* Style small uppercase introduction labels. */
-.eyebrow {
-    font-weight:750;
-    letter-spacing:1.3px;
-    text-transform:uppercase;
-    font-size:12px;
-    color:#bfe99a;
-}
-/* Set the responsive homepage heading size and appearance. */
-.hero h1 {
-    font-size:clamp(32px,4.8vw,56px);
-    line-height:1.03;
-    letter-spacing:-2px;
-    margin:12px 0;
-}
-/* Style the introductory paragraph. */
-.hero p {
-    color:#dbe5da;
-    margin:12px 0 23px;
-    max-width:550px;
-    font-size:16px;
-}
-/* Style the main action button. */
-.primary {
-    background:var(--lime);
-    color:#19241a;
-    border:0;
-    border-radius:9px;
-    font-weight:750;
-    padding:12px 16px;
-}
-/* Change the appearance while the pointer hovers over this control. */
-.primary:hover {
-    background:#d7ff99;
-}
-/* Arrange the section heading and optional description. */
-.section-head {
-    display:flex;
-    gap:16px;
-    align-items:end;
-    justify-content:space-between;
-    margin:28px 0 16px;
-}
-/* Set the section heading typography. */
-.section-head h2 {
-    margin:0;
-    font-size:23px;
-    letter-spacing:-.65px;
-}
-/* Style secondary descriptive text. */
-.sub {
-    color:var(--muted);
-    font-size:15px;
-    margin:3px 0 0;
-}
-/* Create the responsive grid of topic cards. */
-.grid {
-    display:grid;
-    grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:15px;
-}
-/* Share a card background, border, corner radius and spacing. */
-.tile,.panel {
-    background:var(--paper);
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    padding:22px;
-    min-width:0;
-}
-/* Style the clickable topic card. */
-.tile {
-    text-align:left;
-    color:var(--ink);
-    transition:transform .15s,border-color .15s;
-    display:flex;
-    flex-direction:column;
-    align-items:start;
-    min-height:175px;
-}
-/* Change the appearance while the pointer hovers over this control. */
-.tile:hover {
-    transform:translateY(-3px);
-    border-color:#90a684;
-    box-shadow:0 10px 24px #233d2510;
-}
-/* Style the small icon badge on a topic card. */
-.tileicon {
-    width:42px;
-    height:42px;
-    display:grid;
-    place-items:center;
-    border-radius:12px;
-    background:#e8f0e3;
-    color:#2b5e3c;
-    font-size:22px;
-    margin-bottom:14px;
-}
-/* Style topic titles. */
-.tile h3 {
-    font-size:20px;
-    margin:0 0 4px;
-    letter-spacing:-.5px;
-}
-/* Style topic descriptions. */
-.tile p {
-    margin:0;
-    color:var(--muted);
-    font-size:14px;
-}
-/* Style the small action or count label on cards. */
-.meta {
-    font-size:12px;
-    font-weight:700;
-    color:var(--green);
-    margin-top:auto;
-    padding-top:16px;
-    text-transform:uppercase;
-    letter-spacing:.7px;
-}
-/* Format small colored labels. */
-.tag {
-    display:inline-block;
-    background:#eff3ed;
-    color:#41614a;
-    white-space:normal;
-    font-size:13px;
-    border-radius:7px;
-    padding:5px 9px;
-    font-weight:650;
-}
-/* Style the top banner of each topic page. */
-.pagehead {
-    margin:0 0 22px;
-}
-/* Set the topic heading size. */
-.pagehead h1 {
-    font-size:clamp(30px,4vw,44px);
-    letter-spacing:-1.5px;
-    line-height:1.12;
-    margin:8px 0;
-}
-/* Apply the topic color to its small heading. */
-.pagehead .eyebrow {
-    color:#55755a;
-}
-/* Arrange filter and workout-day buttons in a wrapping row. */
-.chips {
-    display:flex;
-    gap:8px;
-    flex-wrap:wrap;
-    margin:12px 0 18px;
-}
-/* Style a filter or workout-day button. */
-.chip {
-    border:1px solid var(--line);
-    border-radius:9px;
-    padding:10px 14px;
-    font-size:14px;
-    background:white;
-    color:var(--ink);
-    font-weight:650;
-}
-/* Highlight the currently selected navigation item or filter. */
-.chip.active {
-    background:var(--dark);
-    color:white;
-    border-color:var(--dark);
-}
-/* Change the appearance while the pointer hovers over this control. */
-.chip:hover {
-    border-color:#798e78;
-}
-/* Style information panels and their spacing. */
-.panel {
-    margin-bottom:16px;
-}
-/* Set shared panel heading spacing and typography. */
-.panel h2,.panel h3 {
-    margin:0 0 10px;
-    line-height:1.25;
-    letter-spacing:-.5px;
-}
-/* Format main panel headings. */
-.panel h2 {
-    font-size:22px;
-}
-/* Format smaller panel headings. */
-.panel h3 {
-    font-size:18px;
-}
-/* Format paragraph text inside panels. */
-.panel p {
-    margin:8px 0;
-    color:#4b554d;
-}
-/* Set list indent and spacing in panels. */
-.panel ul {
-    margin:8px 0 0;
-    padding-left:20px;
-}
-/* Style list items. */
-.panel li {
-    margin:7px 0;
-    color:#46504a;
-}
-/* Make a two-column information layout. */
-.two {
-    display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:16px;
-}
-/* Avoid extra margins inside the information grid. */
-.two .panel {
-    margin:0;
-}
-/* Allow wide tables to scroll rather than overflow the screen. */
-.tablewrap {
-    overflow:auto;
-}
-/* Size tables and collapse shared borders. */
-table {
-    border-collapse:collapse;
-    width:100%;
-    font-size:14px;
-}
-/* Format table headings and body cells consistently. */
-th,td {
-    text-align:left;
-    padding:13px 8px;
-    border-bottom:1px solid var(--line);
-    vertical-align:top;
-}
-/* Style column headings. */
-th {
-    color:var(--muted);
-    font-weight:650;
-    font-size:12px;
-    text-transform:uppercase;
-    letter-spacing:.5px;
-}
-/* Make the first column more prominent. */
-td:first-child {
-    font-weight:650;
-}
-/* Remove the final table-row divider. */
-tr:last-child td {
-    border-bottom:0;
-}
-/* Style highlighted explanatory notes. */
-.callout {
-    border-left:4px solid #89ae55;
-    background:#eaf3e2;
-    border-radius:9px;
-    padding:14px 17px;
-    color:#304c34;
-    margin:18px 0;
-    font-size:14px;
-}
-/* Lay out the four-step carbohydrate flow diagram. */
-.flow {
-    display:grid;
-    grid-template-columns:repeat(4,minmax(0,1fr));
-    gap:10px;
-    margin:18px 0;
-}
-/* Style each step of the diagram. */
-.flow div {
-    padding:16px;
-    background:#edf3e9;
-    border-radius:12px;
-    text-align:center;
-    font-weight:700;
-    display:flex;
-    flex-direction:column;
-    gap:7px;
-    color:#2a5135;
-}
-/* Format the secondary text inside each step. */
-.flow small {
-    font-size:13px;
-    color:#607463;
-    font-weight:500;
-}
-/* Apply subdued styling to supporting text. */
-.muted {
-    color:var(--muted);
-    font-size:14px;
-}
-/* Separate each muscle subgroup with spacing and a divider. */
-.group {
-    margin:0 0 12px;
-    border-bottom:1px solid var(--line);
-    padding-bottom:12px;
-}
-/* Remove unnecessary spacing and the last divider. */
-.group:last-child {
-    border:none;
-    margin-bottom:0;
-    padding-bottom:0;
-}
-/* Emphasize the muscle subgroup name. */
-.group strong {
-    display:block;
-    margin-bottom:5px;
-}
-/* Style the corresponding movement description. */
-.group p {
-    font-size:14px;
-    margin:0;
-    color:#526059;
-}
-/* Style each clickable search result. */
-.result {
-    display:block;
-    width:100%;
-    text-align:left;
-    border:1px solid var(--line);
-    background:white;
-    border-radius:12px;
-    padding:16px;
-    margin:10px 0;
-    color:var(--ink);
-}
-/* Change the appearance while the pointer hovers over this control. */
-.result:hover {
-    border-color:#80a670;
-}
-/* Emphasize the result title. */
-.result strong {
-    display:block;
-    margin:3px 0;
-}
-/* Set search-result description line spacing. */
-.result .muted {
-    line-height:1.4;
-}
-/* Legacy list styling: wrap long text if source lists are ever used. */
-.sources li {
-    overflow-wrap:anywhere;
-}
-/* Hide elements with the mobile class by default. */
-.mobile {
-    display:none;
-}
-/* Style footer text. */
-.footer {
-    margin-top:35px;
-    font-size:13px;
-    color:var(--muted);
-}
-/* Responsive breakpoint: these rules apply only when the viewport matches this maximum width. */
-@media(max-width:1050px) {
-    /* Control the main content width, sidebar offset and padding. */
-    .main {
-        padding:24px;
-    }
-    /* Create the responsive grid of topic cards. */
-    .grid {
-        grid-template-columns:repeat(2,minmax(0,1fr));
-    }
-}
-/* Responsive breakpoint: these rules apply only when the viewport matches this maximum width. */
-@media(max-width:750px) {
-    /* Style the sidebar, its placement, scrolling, and background. */
-    aside {
-        position:static;
-        width:100%;
-        padding:14px;
-        display:block;
-    }
-    /* Arrange the site logo and title together. */
-    .brand {
-        margin:0 0 12px;
-    }
-    /* Adjust the appearance or layout of .navlabel,.bottom. */
-    .navlabel,.bottom {
-        display:none;
-    }
-    /* Arrange the navigation buttons. */
-    .nav {
-        display:flex;
-        overflow:auto;
-        gap:6px;
-        padding-bottom:3px;
-    }
-    /* Style each sidebar navigation button. */
-    .nav button {
-        white-space:nowrap;
-        padding:9px 11px;
-        font-size:13px;
-        gap:5px;
-    }
-    /* Give navigation icons consistent sizing. */
-    .navicon {
-        width:auto;
-        font-size:16px;
-    }
-    /* Control the main content width, sidebar offset and padding. */
-    .main {
-        margin:0;
-        padding:18px;
-    }
-    /* Lay out the breadcrumb and search field. */
-    .top {
-        margin-bottom:18px;
-        flex-wrap:wrap;
-    }
-    /* Style the search field container. */
-    .search {
-        width:100%;
-    }
-    /* Style the large homepage introduction banner. */
-    .hero {
-        padding:26px 22px;
-        min-height:230px;
-    }
-    /* Create or hide a decorative layer behind the hero. */
-    .hero:after {
-        right:-180px;
-    }
-    /* Adjust the appearance or layout of .two,.grid. */
-    .two,.grid {
-        grid-template-columns:1fr;
-    }
-    /* Style the clickable topic card. */
-    .tile {
-        min-height:142px;
-    }
-    /* Lay out the four-step carbohydrate flow diagram. */
-    .flow {
-        grid-template-columns:1fr 1fr;
-    }
-    /* Style information panels and their spacing. */
-    .panel {
-        padding:17px;
-    }
-    /* Arrange the section heading and optional description. */
-    .section-head {
-        align-items:start;
-        flex-direction:column;
-        gap:0;
-    }
-}
-/* Visual refresh: crisp editorial fitness dashboard, topic-specific colors and original photography. */
-/* Global CSS variables: reusable colors and rounded-corner size; later values override earlier ones. */
-:root {
-    --bg:#f1f4f6;
-    --paper:#fff;
-    --ink:#192220;
-    --muted:#63716d;
-    --line:#dce5e1;
-    --dark:#14201c;
-    --lime:#c5fa75;
-    --green:#267949;
-    --radius:19px;
-}
-/* Set the overall page spacing, font, background, text color and line height. */
-body {
-    background:radial-gradient(ellipse at 70% 0%,#edf4e9 0%,transparent 45%),var(--bg);
-}
-/* Style the sidebar, its placement, scrolling, and background. */
-aside {
-    background:linear-gradient(180deg,#16261e 0%,#101915 100%);
-    box-shadow:4px 0 32px #152c1b0d;
-}
-/* Arrange the site logo and title together. */
-.brand {
-    align-items:center;
-    line-height:1.22;
-    font-size:16px;
-    letter-spacing:-.35px;
-}
-/* Constrain or release the width of the title alongside the logo. */
-.brand>div:last-child {
-    max-width:155px;
-}
-/* Style the square DH logo. */
-.logo {
-    flex:none;
-    box-shadow:0 5px 18px #c5fa7525;
-}
-/* Style each sidebar navigation button. */
-.nav button {
-    padding:13px 14px;
-}
-/* Highlight the currently selected navigation item or filter. */
-.nav button.active {
-    box-shadow:0 5px 15px #b5ed6525;
-}
-/* Change the appearance while the pointer hovers over this control. */
-.nav button:hover {
-    background:#314133;
-}
-/* Change the appearance while the pointer hovers over this control. */
-.nav button.active:hover {
-    background:var(--lime);
-}
-/* Control the main content width, sidebar offset and padding. */
-.main {
-    max-width:1700px;
-}
-/* Lay out the breadcrumb and search field. */
-.top {
-    margin-bottom:24px;
-}
-/* Style the search field container. */
-.search {
-    box-shadow:0 3px 9px #263b2310;
-}
-/* Style the large homepage introduction banner. */
-.hero {
-    min-height:345px;
-    border-radius:25px;
-    padding:40px;
-    position:relative;
-    background:linear-gradient(115deg,#15291f,#274035);
-    box-shadow:0 15px 35px #23352a27;
-    align-items:center;
-}
-/* Create or hide a decorative layer behind the hero. */
-.hero:after {
-    display:none;
-}
-/* Keep the hero text above its photograph and constrain its width. */
-.hero>div:first-child {
-    z-index:2;
-    max-width:58%;
-    position:relative;
-}
-/* Set the responsive homepage heading size and appearance. */
-.hero h1 {
-    font-size:clamp(35px,4.35vw,63px);
-    font-weight:790;
-    line-height:1.04;
-    letter-spacing:-2.8px;
-    color:#fff;
-}
-/* Style the introductory paragraph. */
-.hero p {
-    max-width:490px;
-    line-height:1.62;
-    color:#dde8df;
-}
-/* Adjust the hero label color or size. */
-.hero .eyebrow {
-    color:#d4ff9e;
-}
-/* Position the photograph layer within the hero. */
-.hero-visual {
-    position:absolute;
-    inset:0 0 0 43%;
-    z-index:0;
-    overflow:hidden;
-    background:#355244;
-}
-/* Display a cropped region of the embedded photograph. */
-.hero-visual:before {
-    content:'';
-    position:absolute;
-    inset:0;
-    background-image:var(--fitness-photo);
-    background-size:auto 200%;
-    background-position:0% 0%;
-    background-repeat:no-repeat;
-}
-/* Overlay a gradient so the hero text remains readable. */
-.hero-visual:after {
-    content:'';
-    position:absolute;
-    inset:0;
-    background:linear-gradient(90deg,#1c3126 0%,#1c3126a0 13%,#1c312615 55%,#1c312600 100%);
-}
-/* Style the main action button. */
-.primary {
-    box-shadow:0 5px 15px #0002;
-    padding:13px 18px;
-}
-/* Set the section heading typography. */
-.section-head h2 {
-    font-size:25px;
-}
-/* Arrange the section heading and optional description. */
-.section-head {
-    margin-top:34px;
-}
-/* Create the responsive grid of topic cards. */
-.grid {
-    gap:18px;
-}
-/* Style the clickable topic card. */
-.tile {
-    padding:0;
-    overflow:hidden;
-    border-radius:19px;
-    min-height:265px;
-    display:flex;
-    box-shadow:0 4px 13px #162d2110;
-    position:relative;
-    isolation:isolate;
-}
-/* Change the appearance while the pointer hovers over this control. */
-.tile:hover {
-    transform:translateY(-4px);
-    border-color:var(--accent);
-    box-shadow:0 12px 28px #172b2220;
-}
-/* Create the image area at the top of each card. */
-.tile-photo {
-    width:100%;
-    aspect-ratio:2.13/1;
-    display:block;
-    position:relative;
-    overflow:hidden;
-    background:var(--tint);
-    flex:none;
-}
-/* Display a cropped picture from the shared photograph. */
-.tile-photo:before {
-    content:'';
-    position:absolute;
-    inset:0;
-    background-image:var(--fitness-photo);
-    background-repeat:no-repeat;
-    background-size:200% auto;
-    background-position:var(--photo,0% 0%);
-}
-/* Overlay a subtle gradient over the card photograph. */
-.tile-photo:after {
-    content:'';
-    position:absolute;
-    inset:0;
-    background:linear-gradient(0deg,var(--shade,#1a39274d),transparent 70%);
-}
-/* Arrange the text and metadata below each card photo. */
-.tilebody {
-    padding:17px 19px 19px;
-    width:100%;
-    display:flex;
-    flex-direction:column;
-    flex:1;
-}
-/* Style topic titles. */
-.tile h3 {
-    font-size:20px;
-    line-height:1.2;
-    color:var(--ink);
-    margin-bottom:7px;
-}
-/* Style topic descriptions. */
-.tile p {
-    line-height:1.5;
-    color:var(--muted);
-    font-size:15px;
-}
-/* Style the small icon badge on a topic card. */
-.tileicon {
-    position:absolute;
-    z-index:1;
-    top:12px;
-    left:12px;
-    width:41px;
-    height:41px;
-    padding:0;
-    border-radius:11px;
-    box-shadow:0 2px 14px #07170d30;
-    background:var(--tint);
-    color:var(--accent);
-    font-size:22px;
-    font-weight:700;
-}
-/* Style the small action or count label on cards. */
-.meta {
-    color:var(--accent);
-    padding-top:14px;
-    font-size:12px;
-    letter-spacing:.6px;
-}
-/* Set accent, pale background, overlay shade and photo crop variables for this topic. */
-[data-topic=training] {
-    --accent:#2c6c43;
-    --tint:#def3e1;
-    --shade:#183a2c50;
-    --photo:0% 0%;
-}
-/* Set accent, pale background, overlay shade and photo crop variables for this topic. */
-[data-topic=exercises] {
-    --accent:#376ca5;
-    --tint:#e1effc;
-    --shade:#173d5f50;
-    --photo:100% 0%;
-}
-/* Set accent, pale background, overlay shade and photo crop variables for this topic. */
-[data-topic=carbs] {
-    --accent:#a15c0b;
-    --tint:#fff0d3;
-    --shade:#70530d35;
-    --photo:0% 100%;
-}
-/* Set accent, pale background, overlay shade and photo crop variables for this topic. */
-[data-topic=bulk] {
-    --accent:#367d46;
-    --tint:#e2f5da;
-    --shade:#31592835;
-    --photo:100% 0%;
-}
-/* Set accent, pale background, overlay shade and photo crop variables for this topic. */
-[data-topic=cut] {
-    --accent:#a34440;
-    --tint:#fbe5df;
-    --shade:#7f423440;
-    --photo:0% 100%;
-}
-/* Set accent, pale background, overlay shade and photo crop variables for this topic. */
-[data-topic=supplements] {
-    --accent:#7053a8;
-    --tint:#eee7fb;
-    --shade:#40307145;
-    --photo:100% 100%;
-}
-/* Set accent, pale background, overlay shade and photo crop variables for this topic. */
-[data-topic=sources] {
-    --accent:#566d78;
-    --tint:#e8eef1;
-    --shade:#34505c35;
-    --photo:0% 0%;
-}
-/* Style the top banner of each topic page. */
-.pagehead {
-    position:relative;
-    padding:28px 29px;
-    border:1px solid var(--line);
-    border-radius:21px;
-    overflow:hidden;
-    min-height:175px;
-    display:flex;
-    align-items:center;
-    background:linear-gradient(105deg,#fff 0%,var(--tint,#f3f7f0) 100%);
-    isolation:isolate;
-    box-shadow:0 4px 16px #14272008;
-}
-/* Keep topic header text visible above its photo. */
-.pagehead .headcopy {
-    width:70%;
-    position:relative;
-    z-index:1;
-}
-/* Apply the topic color to its small heading. */
-.pagehead .eyebrow {
-    color:var(--accent,#55755a);
-    font-size:12px;
-}
-/* Set the topic heading size. */
-.pagehead h1 {
-    font-size:clamp(29px,3vw,45px);
-    line-height:1.1;
-}
-/* Position the topic header photo to the right. */
-.pagehead .headphoto {
-    position:absolute;
-    right:0;
-    top:0;
-    bottom:0;
-    width:30%;
-    background:var(--tint);
-    overflow:hidden;
-}
-/* Crop the embedded photo into the header image area. */
-.headphoto:before {
-    content:'';
-    position:absolute;
-    inset:0;
-    background-image:var(--fitness-photo);
-    background-size:auto 200%;
-    background-position:var(--photo);
-    background-repeat:no-repeat;
-}
-/* Blend the photo into the topic background. */
-.headphoto:after {
-    content:'';
-    position:absolute;
-    inset:0;
-    background:linear-gradient(90deg,var(--tint),transparent 50%);
-}
-/* Style information panels and their spacing. */
-.panel {
-    box-shadow:0 3px 11px #23382908;
-    border-radius:18px;
-}
-/* Format main panel headings. */
-.panel h2 {
-    color:var(--ink);
-}
-/* Add a topic-colored accent border to panels. */
-.two>.panel {
-    border-top:4px solid var(--tint,#d2e7d4);
-}
-/* Emphasize the muscle subgroup name. */
-.group strong {
-    color:var(--accent,#306344);
-}
-/* Format small colored labels. */
-.tag {
-    background:var(--tint,#e8f0e3);
-    color:var(--accent,#2c6c43);
-}
-/* Highlight the currently selected navigation item or filter. */
-.chip.active {
-    background:var(--accent,#2c6c43);
-    border-color:var(--accent,#2c6c43);
-}
-/* Style a filter or workout-day button. */
-.chip {
-    border-radius:11px;
-    padding:11px 16px;
-}
-/* Change the appearance while the pointer hovers over this control. */
-.chip:hover {
-    border-color:var(--accent,#2c6c43);
-}
-/* Style column headings. */
-th {
-    background:var(--tint,#eaf2e9);
-    color:var(--accent,#406447);
-    padding:13px 12px;
-}
-/* Round the top-left heading corner. */
-th:first-child {
-    border-radius:8px 0 0 8px;
-}
-/* Round the top-right heading corner. */
-th:last-child {
-    border-radius:0 8px 8px 0;
-}
-/* Set table-cell padding. */
-td {
-    padding:14px 12px;
-}
-/* Apply a distinct color to this numbered step in the flow diagram. */
-tbody tr:nth-child(even) {
-    background:#f8faf9;
-}
-/* Lay out the four-step carbohydrate flow diagram. */
-.flow {
-    gap:12px;
-}
-/* Style each step of the diagram. */
-.flow div {
-    border:1px solid #efe3c6;
-    background:#fff5df;
-    color:#815000;
-    min-height:104px;
-    justify-content:center;
-}
-/* Apply a distinct color to this numbered step in the flow diagram. */
-.flow div:nth-child(2) {
-    background:#f1f8df;
-    color:#506c25;
-    border-color:#dcebc5;
-}
-/* Apply a distinct color to this numbered step in the flow diagram. */
-.flow div:nth-child(3) {
-    background:#e3f2e6;
-    color:#28643e;
-    border-color:#d2e8d8;
-}
-/* Apply a distinct color to this numbered step in the flow diagram. */
-.flow div:nth-child(4) {
-    background:#e3effc;
-    color:#285a91;
-    border-color:#cce0f4;
-}
-/* Format the secondary text inside each step. */
-.flow small {
-    color:inherit;
-    font-weight:500;
-    opacity:.85;
-}
-/* Style highlighted explanatory notes. */
-.callout {
-    border-left-color:var(--accent,#6ba053);
-    background:var(--tint,#e4f0e3);
-    color:#33433a;
-}
-/* Responsive breakpoint: these rules apply only when the viewport matches this maximum width. */
-@media(max-width:1050px) {
-    /* Style the large homepage introduction banner. */
-    .hero {
-        padding:30px;
-        min-height:325px;
-    }
-    /* Keep the hero text above its photograph and constrain its width. */
-    .hero>div:first-child {
-        max-width:65%;
-    }
-    /* Set the responsive homepage heading size and appearance. */
-    .hero h1 {
-        font-size:clamp(32px,4.25vw,49px);
-    }
-    /* Style the clickable topic card. */
-    .tile {
-        min-height:245px;
-    }
-}
-/* Responsive breakpoint: these rules apply only when the viewport matches this maximum width. */
-@media(max-width:750px) {
-    /* Style the sidebar, its placement, scrolling, and background. */
-    aside {
-        box-shadow:none;
-    }
-    /* Constrain or release the width of the title alongside the logo. */
-    .brand>div:last-child {
-        max-width:none;
-    }
-    /* Style the large homepage introduction banner. */
-    .hero {
-        min-height:350px;
-        padding:26px 22px;
-        align-items:flex-end;
-    }
-    /* Keep the hero text above its photograph and constrain its width. */
-    .hero>div:first-child {
-        max-width:100%;
-    }
-    /* Set the responsive homepage heading size and appearance. */
-    .hero h1 {
-        font-size:38px;
-        letter-spacing:-1.7px;
-    }
-    /* Position the photograph layer within the hero. */
-    .hero-visual {
-        inset:0;
-        opacity:.67;
-    }
-    /* Overlay a gradient so the hero text remains readable. */
-    .hero-visual:after {
-        background:linear-gradient(0deg,#15291f 5%,#15291fe0 35%,#15291f88 72%,#15291f20 100%);
-    }
-    /* Style the introductory paragraph. */
-    .hero p {
-        font-size:15px;
-        margin-bottom:18px;
-    }
-    /* Adjust the hero label color or size. */
-    .hero .eyebrow {
-        font-size:12px;
-    }
-    /* Create the responsive grid of topic cards. */
-    .grid {
-        grid-template-columns:repeat(2,minmax(0,1fr));
-        gap:12px;
-    }
-    /* Style the clickable topic card. */
-    .tile {
-        min-height:236px;
-    }
-    /* Arrange the text and metadata below each card photo. */
-    .tilebody {
-        padding:13px;
-    }
-    /* Style topic titles. */
-    .tile h3 {
-        font-size:18px;
-    }
-    /* Style topic descriptions. */
-    .tile p {
-        font-size:14px;
-    }
-    /* Style the small icon badge on a topic card. */
-    .tileicon {
-        width:33px;
-        height:33px;
-        font-size:18px;
-        top:8px;
-        left:8px;
-    }
-    /* Create the image area at the top of each card. */
-    .tile-photo {
-        aspect-ratio:1.6/1;
-    }
-    /* Style the top banner of each topic page. */
-    .pagehead {
-        padding:22px;
-        min-height:150px;
-    }
-    /* Keep topic header text visible above its photo. */
-    .pagehead .headcopy {
-        width:100%;
-    }
-    /* Position the topic header photo to the right. */
-    .pagehead .headphoto {
-        width:50%;
-        opacity:.17;
-    }
-    /* Style information panels and their spacing. */
-    .panel {
-        padding:17px;
-    }
-    /* Style each step of the diagram. */
-    .flow div {
-        padding:12px;
-        min-height:86px;
-    }
-}
-/* Responsive breakpoint: these rules apply only when the viewport matches this maximum width. */
-@media(max-width:400px) {
-    /* Create the responsive grid of topic cards. */
-    .grid {
-        grid-template-columns:1fr;
-    }
-    /* Create the image area at the top of each card. */
-    .tile-photo {
-        aspect-ratio:2/1;
-    }
-    /* Style the clickable topic card. */
-    .tile {
-        min-height:0;
-    }
-}
-/* Enable size-based container units for the image regions. */
-.hero-visual,.headphoto {
-    container-type:size;
-}
-/* Scale the photo using the dimensions of its container. */
-.hero-visual:before,.headphoto:before {
-    background-size:max(200%, 300cqh) auto;
-}
-/* Shared hero and section-header photography: keep fitness-photo.png in this folder. */
-/* The original embedded image is now stored as a separate PNG file. */
-:root{--fitness-photo:url('fitness-photo.png')}
-/* The six homepage card photos come from one external image sprite. Keep card-photos.png beside index.html. */
-/* Homepage card images */
 
-/* ::before creates a visual layer. 300% scales the three-column photo sheet; no-repeat prevents tiling. */
-.tile-photo::before {
-    background-image: url('card-photos.png');
-    background-size: 300% auto;
-    background-repeat: no-repeat;
+/* External resource link button */
+.resource-link {
+    display: inline-block;
+    background: #267949;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-weight: 700;
+    text-decoration: none;
+    margin-top: 12px;
+    transition: background 0.2s ease;
 }
 
-/* Workout split */
-    /* Choose the first column and top row of the shared photo sheet. */
-.tile[data-topic="training"] .tile-photo::before {
-    background-position: 0% 17%;
-}
-
-/* Exercise library */
-    /* Choose the middle column and top row. */
-.tile[data-topic="exercises"] .tile-photo::before {
-    background-position: 50% 17%;
-}
-
-/* Carbs and recovery */
-    /* Choose the right column and top row. */
-.tile[data-topic="carbs"] .tile-photo::before {
-    background-position: 100% 17%;
-}
-
-/* Muscle gain */
-    /* Choose the first column and bottom row. */
-.tile[data-topic="bulk"] .tile-photo::before {
-    background-position: 0% 83%;
-}
-
-/* Fat loss */
-    /* Choose the middle column and bottom row. */
-.tile[data-topic="cut"] .tile-photo::before {
-    background-position: 50% 83%;
-}
-
-/* Amino acids */
-    /* Choose the right column and bottom row. */
-.tile[data-topic="supplements"] .tile-photo::before {
-    background-position: 100% 83%;
-}
-
-/* Subtle image shading */
-/* ::after is a second visual layer, used here to darken the bottom of the photo. */
-.tile-photo::after {
-    background: linear-gradient(
-        0deg,
-        rgba(0, 0, 0, 0.20),
-        transparent 70%
-    );
-}
-
-/* Main exercise names */
-.exercise-dropdown summary {
-    cursor: pointer;
-    font-size: 40px;
-    font-weight: 800;
-    letter-spacing: -0.3px;
-    padding: 8px 0;
-    transition: color 0.2s ease;
-}
-
-/* Hover state gives users a visual cue that the summary can be clicked. */
-.exercise-dropdown summary:hover {
-    color: #287a50;
-}
-
-/* Display the variation count on a smaller, muted line beneath the exercise name. */
-.variation-count {
-    display: block;
-    font-size: 11px;
-    font-weight: 500;
-    color: #728078;
-    margin-top: 4px;
-    margin-left: 17px;
-}
-
-/* Style the expanded list with no bullet markers, a tinted background and an accent border. */
-.exercise-variations {
-    list-style: none;
-    background: #edf5ef;
-    border-left: 3px solid #287a50;
-    border-radius: 8px;
-    padding: 10px 14px;
-    margin: 10px 0;
-}
-
-/* Give each alternative its own readable row and divider. */
-.exercise-variations li {
-    font-size: 13px;
-    font-weight: 400;
-    padding: 8px 0;
-    color: #405348;
-    border-bottom: 1px solid #d9e7dc;
-}
-
-/* :last-child matches the last alternative only; the final divider is unnecessary. */
-.exercise-variations li:last-child {
-    border-bottom: none;
-}
-
-/* [open] matches details when expanded; highlight its label. */
-.exercise-dropdown[open] summary {
-    color: #287a50;
+.resource-link:hover {
+    background: #1c5936;
 }
 
 /* =========================================
-   DARK ATHLETIC BACKGROUND THEME
+   CALORIE & MACRONUTRIENT CALCULATOR
    ========================================= */
 
-/* Forest-green background with subtle lighting
-   and a grid texture */
-body {
-    background-color: #11231c;
-
-    background-image:
-        radial-gradient(
-            ellipse at top right,
-            rgba(87, 165, 100, 0.20),
-            transparent 55%
-        ),
-        linear-gradient(
-            rgba(255, 255, 255, 0.025) 1px,
-            transparent 1px
-        ),
-        linear-gradient(
-            90deg,
-            rgba(255, 255, 255, 0.025) 1px,
-            transparent 1px
-        ),
-        linear-gradient(
-            135deg,
-            #101b16,
-            #1e382a,
-            #11231c
-        );
-
-    background-size:
-        auto,
-        40px 40px,
-        40px 40px,
-        auto;
-
-    background-attachment: fixed;
-    min-height: 100vh;
+/* Main calculator container */
+.nutrition-calculator {
+    padding: 30px;
+    border-radius: 20px;
 }
 
-/* Darken the navigation sidebar */
-aside {
+/* Calculator heading */
+.nutrition-calculator h2 {
+    font-size: 28px;
+    font-weight: 800;
+}
+
+/* Input labels */
+.nutrition-calculator label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 16px;
+    font-weight: 700;
+    margin-top: 22px;
+    margin-bottom: 10px;
+}
+
+/* Display slider values */
+.nutrition-calculator output {
+    color: #267949;
+    font-weight: 800;
+}
+
+/* Dropdown menus */
+.nutrition-calculator select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #c9d9ce;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #192220;
+    font-size: 15px;
+}
+
+/* Range sliders */
+.nutrition-calculator input[type="range"] {
+    width: 100%;
+    height: 8px;
+    accent-color: #267949;
+    cursor: pointer;
+    margin: 12px 0;
+}
+
+/* Calculate button */
+.calculate-btn {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    margin-top: 30px;
+    background: #267949;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.calculate-btn:hover {
+    background: #194d30;
+}
+
+/* Container for the calculated results */
+.nutrition-results {
+    margin-top: 25px;
+    padding: 25px;
+    border-radius: 18px;
+    background: #132b20;
+    color: white;
+}
+
+/* Keep results hidden until calculated */
+.nutrition-results[hidden] {
+    display: none;
+}
+
+/* Main calorie result */
+.calorie-result {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.calorie-result span {
+    color: #b4d5bf;
+    font-size: 15px;
+}
+
+.nutrition-results .calorie-result h2 {
+    font-size: 55px;
+    font-weight: 900;
+    color: #c5fa75;
+    margin: 8px 0;
+}
+
+/* Macronutrient distribution bar */
+.macro-bar {
+    display: flex;
+    height: 14px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+.protein-bar {
+    width: 25%;
+    background: #6ba6f4;
+}
+
+.carbs-bar {
+    width: 50%;
+    background: #79c68b;
+}
+
+.fats-bar {
+    width: 25%;
+    background: #f3bb65;
+}
+
+/* Three-column macronutrient grid */
+.macro-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+/* Individual macro cards */
+.macro-card {
+    background: #203b2d;
+    padding: 20px;
+    border-radius: 14px;
+    text-align: center;
+}
+
+.macro-card h3 {
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.macro-card strong {
+    display: block;
+    font-size: 30px;
+    font-weight: 900;
+    color: white;
+}
+
+.macro-card span {
+    display: block;
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+/* Protein color */
+.protein h3,
+.protein span {
+    color: #91beff;
+}
+
+/* Carbohydrate color */
+.carbs h3,
+.carbs span {
+    color: #91dea2;
+}
+
+/* Fat color */
+.fats h3,
+.fats span {
+    color: #f3bb65;
+}
+
+/* Supporting text in results */
+.nutrition-results p {
+    color: #b4d5bf;
+    text-align: center;
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+/* Mobile responsive layout */
+@media (max-width: 600px) {
+
+    .nutrition-calculator {
+        padding: 18px;
+    }
+
+    .nutrition-results {
+        padding: 15px;
+    }
+
+    .macro-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nutrition-results .calorie-result h2 {
+        font-size: 42px;
+    }
+
+}
+/* =========================================
+   LIGHT / DARK MODE STYLING
+   ========================================= */
+
+/* Theme toggle button */
+.theme-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 18px;
+    background: #203b2d;
+    color: #c5fa75;
+    border: 1px solid #385541;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.theme-toggle:hover {
+    background: #30543e;
+}
+
+/* =========================================
+   LIGHT MODE
+   ========================================= */
+
+/* Light sage background */
+body[data-theme="light"] {
     background: linear-gradient(
-        180deg,
-        #101b16,
-        #080f0c
+        135deg,
+        #e5eee7,
+        #d4e3d7,
+        #f0f4ee
     );
 
-    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    background-attachment: fixed;
+    color: #192220;
 }
 
-/* Make section headings readable */
-.section-head h2 {
-    color: #f1f8f2;
+/* Light navigation sidebar */
+body[data-theme="light"] aside {
+    background: linear-gradient(
+        180deg,
+        #f4f8f2,
+        #dce9df
+    );
+
+    color: #192220;
+    border-right: 1px solid #c7d9cb;
 }
 
-/* Lighten section descriptions */
-.section-head .sub {
-    color: #b3c9bc;
+/* Sidebar branding */
+body[data-theme="light"] .brand small,
+body[data-theme="light"] .navlabel,
+body[data-theme="light"] .bottom,
+body[data-theme="light"] .bottom strong {
+    color: #52695a;
 }
 
-/* Lighten the breadcrumb */
-.top p {
-    color: #c6d9cc;
+/* Navigation buttons */
+body[data-theme="light"] .nav button {
+    color: #284737;
 }
 
-/* Give content cards a softer background */
+body[data-theme="light"] .nav button:hover {
+    background: #cfe4d3;
+}
+
+body[data-theme="light"] .nav button.active {
+    background: #267949;
+    color: white;
+}
+
+/* Section headings and descriptions */
+body[data-theme="light"] .section-head h2 {
+    color: #192220;
+}
+
+body[data-theme="light"] .section-head .sub,
+body[data-theme="light"] .top p {
+    color: #52695a;
+}
+
+/* Content panels and cards */
+body[data-theme="light"] .panel,
+body[data-theme="light"] .tile {
+    background: #ffffff;
+    border: 1px solid #d4e0d6;
+    box-shadow: 0 5px 20px rgba(30, 60, 40, 0.08);
+}
+
+/* Search bar */
+body[data-theme="light"] .search {
+    background: white;
+    border-color: #c9d9ce;
+    color: #267949;
+}
+
+body[data-theme="light"] .search input {
+    color: #192220;
+}
+
+body[data-theme="light"] .search input::placeholder {
+    color: #75867a;
+}
+
+/* Theme button in light mode */
+body[data-theme="light"] .theme-toggle {
+    background: #ffffff;
+    color: #267949;
+    border-color: #c9d9ce;
+}
+
+body[data-theme="light"] .theme-toggle:hover {
+    background: #dceee0;
+}
+
+/* Smooth theme transitions */
+body,
+aside,
+.panel,
 .tile,
-.panel {
-    background-color: #f0f5ee;
-    border-color: rgba(255, 255, 255, 0.15);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
-}
-
-/* Add a green glow when hovering over cards */
-.tile:hover {
-    box-shadow: 0 8px 30px rgba(145, 220, 100, 0.20);
-}
-
-/* Enhance the homepage banner */
-.hero {
-    border: 1px solid rgba(197, 250, 117, 0.20);
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
-}
-
-/* Style the search bar */
-.search {
-    background-color: #1c3025;
-    border: 1px solid #385541;
-    color: #c5fa75;
-}
-
-.search input {
-    color: #f1f8f2;
-}
-
-.search input::placeholder {
-    color: #9ab5a3;
+.search,
+.theme-toggle {
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
 }
