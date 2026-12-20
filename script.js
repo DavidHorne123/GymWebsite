@@ -186,7 +186,7 @@ const routine = [
                 'Seated machine calf raise',
                 'Seated dumbbell calf raise'
             ]],
-            ['Abdominal raise', 'Not specified', [
+            ['Abdominal raise', '3 x AMRAP', [
                 'Hanging leg raise',
                 'Hanging knee raise',
                 'Captain’s chair leg raise',
