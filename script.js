@@ -80,18 +80,18 @@ const routine = [
                 'Machine shoulder press',
                 'Smith machine shoulder press'
             ]],
-            ['Lateral raise', '3 × 12', [
+            ['Lateral raise', '3 × 10-12', [
                 'Dumbbell lateral raise',
                 'Cable lateral raise',
                 'Machine lateral raise'
             ]],
-            ['Triceps pushdown', '3 × 10', [
+            ['Triceps pushdown', '3 × 10-12', [
                 'Rope pushdown',
                 'Straight-bar pushdown',
                 'V-bar pushdown',
                 'Single-arm cable pushdown'
             ]],
-            ['Overhead triceps extension', '3 × 10', [
+            ['Overhead triceps extension', '3 × 10-12', [
                 'Dumbbell extension',
                 'Cable extension',
                 'Single-arm cable extension'
@@ -126,7 +126,7 @@ const routine = [
                 'Neutral-grip pulldown',
                 'Single-arm pulldown'
             ]],
-            ['Rear delt exercise', '3 × 12', [
+            ['Rear delt exercise', '3 × 10-12', [
                 'Cable face pull',
                 'Reverse pec deck',
                 'Dumbbell reverse fly',
@@ -137,11 +137,11 @@ const routine = [
                 'Rope cable hammer curl',
                 'Cross-body hammer curl'
             ]],
-            ['Lengthened biceps curl', '3 × 10', [
+            ['Lengthened biceps curl', '3 × 10-15', [
                 'Incline dumbbell curl',
                 'Bayesian cable curl'
             ]],
-            ['Preacher curl', '3 × 10', [
+            ['Preacher curl', '3 × 10-15', [
                 'EZ-bar preacher curl',
                 'Dumbbell preacher curl',
                 'Machine preacher curl',
@@ -176,7 +176,7 @@ const routine = [
                 'Bilateral leg extension',
                 'Single-leg extension'
             ]],
-            ['Standing calf raise', '3 × 15', [
+            ['Standing calf raise', '3 × 12-15', [
                 'Standing machine calf raise',
                 'Smith machine calf raise',
                 'Leg press calf raise',
