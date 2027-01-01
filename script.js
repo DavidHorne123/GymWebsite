@@ -323,7 +323,7 @@ const muscles = {
     ],
 
     Biceps: [
-        ['Long head', 'Dumbbell curls, incline curls, behind-body cable curls'],
+        ['Long head', 'Barbell curls, Dumbbell curls, incline curls, behind-body cable curls'],
         ['Short head', 'Dumbbell and cable curls, machine or dumbbell preacher curls, spider curls'],
         ['Brachialis', 'Dumbbell, rope or cross-body hammer curls']
     ]
@@ -821,6 +821,30 @@ function render() {
         // day is an index: 0 = Push, 1 = Pull, 2 = Legs, 3 = Upper, 4 = Lower.
         let r = routine[day];
 
+        // Calculate the total number of sets for the selected workout
+const totalSets = r.items.reduce((total, [name, sets]) => {
+
+    // Extract the number of sets from the sets and reps string
+    const count = parseInt(sets, 10);
+
+    // Skip exercises without a specified set count
+    if (isNaN(count)) return total;
+
+    // Count both exercises in a superset
+    if (name.toLowerCase().includes('superset')
+        && sets.includes('each')) {
+        return total + (count * 2);
+    }
+
+    return total + count;
+
+}, 0);
+
+// Check whether any exercises have unspecified sets
+const unspecifiedSets = r.items.some(
+    ([name, sets]) => isNaN(parseInt(sets, 10))
+);
+
         // Combine the shared page header with the workout controls and table.
         content.innerHTML = header(
             'Workout split',
@@ -840,6 +864,23 @@ function render() {
                 <!-- Display the selected workout name and target muscles. -->
                 <h2>${r.name}</h2>
                 <p class="muted">${r.focus}</p>
+
+                <!-- Workout statistics -->
+<div class="workout-stats">
+
+    <div class="workout-stat">
+        <span>TOTAL SETS</span>
+        <strong>
+            ${totalSets}${unspecifiedSets ? '+' : ''} sets
+        </strong>
+    </div>
+
+    <div class="workout-stat">
+        <span>EXERCISES</span>
+        <strong>${r.items.length} exercises</strong>
+    </div>
+
+</div>
 
                 <!-- Two-column table: exercise details and sets/reps. -->
                 <div class="tablewrap">
@@ -933,10 +974,7 @@ ${r.items.map(([name, sets, variations = []]) => `
                     `).join('')}
             </div>
 
-            <div class="callout">
-                Muscles work together. These groupings are useful for planning,
-                not guarantees that an exercise isolates one particular muscle or head.
-            </div>
+            
         `;
     }
 
