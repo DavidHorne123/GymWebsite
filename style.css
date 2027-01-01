@@ -1820,3 +1820,36 @@ aside,
         border-color 0.3s ease,
         box-shadow 0.3s ease;
 }
+
+/* Workout statistics container */
+.workout-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 15px 0 22px;
+}
+
+/* Individual statistic cards */
+.workout-stat {
+    display: flex;
+    flex-direction: column;
+    background: #d5eddb;
+    border: 1px solid #bdddc6;
+    border-radius: 12px;
+    padding: 14px 22px;
+}
+
+/* Statistic label */
+.workout-stat span {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #267949;
+}
+
+/* Statistic number */
+.workout-stat strong {
+    font-size: 26px;
+    font-weight: 800;
+    color: #194d30;
+}
